@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <h3>Short Polling</h3>
+      <h4 id="short_container"></h4>
+    </div>
+
+    <script>
+      async function fetchData(latestData) {
+        try {
+          const resp = await fetch(`/getData?latestData=${latestData}`);
+          const result = await resp.json();
+          document.getElementById("short_container").innerHTML = result.data;
+          console.log(result);
+          fetchData(result.data);
+        } catch (error) {
+          console.log(error);
+        }
+      }
+
+      fetchData();
+    </script>
+  </body>
+</html>
